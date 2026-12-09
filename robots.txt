@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Confirmation and error pages must not be indexed.
+Disallow: /en/request-received/
+Disallow: /es/solicitud-recibida/
+Disallow: /404.html
+
+Sitemap: /sitemap.xml

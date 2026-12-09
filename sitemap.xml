@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="/es/"/>
+  </url>
+  <url>
+    <loc>/en/request-a-quote/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/en/request-a-quote/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="/es/solicitar-presupuesto/"/>
+  </url>
+  <url>
+    <loc>/es/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="/en/"/>
+  </url>
+  <url>
+    <loc>/es/solicitar-presupuesto/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="/es/solicitar-presupuesto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="/en/request-a-quote/"/>
+  </url>
+</urlset>

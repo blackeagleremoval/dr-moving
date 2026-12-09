@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+# Root permanently redirects to the English homepage.
+/ /en/ 301

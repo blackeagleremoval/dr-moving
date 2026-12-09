@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote | DR Moving Co.</title>
+  <meta name="description" content="Request a free moving quote from DR Moving Co. Residential, commercial, packing labor, and furniture moving services in Colorado.">
+  <link rel="canonical" href="/en/request-a-quote/">
+  <link rel="alternate" hreflang="en-US" href="/en/request-a-quote/">
+  <link rel="alternate" hreflang="es-US" href="/es/solicitar-presupuesto/">
+  <link rel="alternate" hreflang="x-default" href="/en/request-a-quote/">
+  <meta property="og:title" content="Request a Quote | DR Moving Co.">
+  <meta property="og:description" content="Request a free moving quote from DR Moving Co. Residential, commercial, packing labor, and furniture moving services in Colorado.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/en/request-a-quote/">
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="/public/css/main.css">
+  <link rel="stylesheet" href="/public/css/components.css">
+  <link rel="stylesheet" href="/public/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/en/" class="logo"><img src="/public/imgs/icon.jpeg" alt="DR Moving Co. logo"></a>
+      <nav>
+        <a href="/en/">Home</a>
+        <a href="/en/request-a-quote/" aria-current="page">Request a Quote</a>
+        <a href="/es/">Espa&ntilde;ol</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="quote-page" aria-label="Quote request form">
+      <div class="container">
+        <h1>Let&rsquo;s Plan Your Move.</h1>
+        <p>Tell us a little about your move. The more details you provide, the better we can understand your needs and prepare an estimate.</p>
+        <p id="calculator-estimate-note" class="calc-handoff-note" hidden></p>
+
+        <form id="quote-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID_PLACEHOLDER" method="POST">
+          <input type="hidden" name="language" value="en">
+          <input type="hidden" name="source" value="quote-request-page">
+          <input type="hidden" name="calculator_estimate_viewed" value="">
+          <input type="hidden" name="_subject" value="New Moving Quote Request - DR Moving Co.">
+          <input type="hidden" name="_gotcha" value="">
+
+          <div class="form-progress" aria-label="Form progress">
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="step-indicator" class="step-indicator">Step 1 of 4</p>
+          </div>
+
+          <div id="form-status" role="status" aria-live="polite"></div>
+
+          <!-- Step 1: Service Type -->
+          <fieldset class="form-step" id="step-1" data-step="1">
+            <legend>Step 1 of 4 &mdash; Service Type</legend>
+            <p>What type of moving service do you need?</p>
+
+            <div class="field">
+              <label for="service_category">Service category <span class="req">*</span></label>
+              <select id="service_category" name="service_category" required>
+                <option value="">Select a category</option>
+                <option value="residential">Residential Moving</option>
+                <option value="commercial">Commercial &amp; Office Moving</option>
+                <option value="packing-labor">Packing &amp; Moving Labor</option>
+                <option value="furniture">Furniture Moving &amp; Delivery</option>
+              </select>
+              <span id="service_category-error" class="form-error"></span>
+            </div>
+
+            <div class="conditional-group" data-conditional="residential">
+              <p>Residential move details:</p>
+              <div class="field">
+                <label for="res_property_type">Property type</label>
+                <select id="res_property_type" name="res_property_type">
+                  <option value="">Select property type</option>
+                  <option value="apartment">Apartment / Condo</option>
+                  <option value="house">House</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="res_bedrooms">Number of bedrooms</label>
+                <select id="res_bedrooms" name="res_bedrooms">
+                  <option value="">Select bedrooms</option>
+                  <option value="studio">Studio</option>
+                  <option value="1">1 bedroom</option>
+                  <option value="2">2 bedrooms</option>
+                  <option value="3">3 bedrooms</option>
+                  <option value="4plus">4+ bedrooms</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="res_distance">Move distance</label>
+                <select id="res_distance" name="res_distance">
+                  <option value="">Select distance</option>
+                  <option value="local">Local (same city)</option>
+                  <option value="long">Long-distance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="conditional-group" data-conditional="commercial">
+              <p>Commercial move details:</p>
+              <div class="field">
+                <label for="com_space_type">Type of commercial space</label>
+                <select id="com_space_type" name="com_space_type">
+                  <option value="">Select space type</option>
+                  <option value="office">Office</option>
+                  <option value="other">Other commercial space</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="com_space_size">Space size or description</label>
+                <input type="text" id="com_space_size" name="com_space_size" placeholder="e.g., 2,000 sq ft office suite">
+              </div>
+              <div class="field">
+                <label for="com_workstations">Approximate workstations or desks</label>
+                <input type="number" id="com_workstations" name="com_workstations" min="1" placeholder="e.g., 25">
+              </div>
+              <div class="field">
+                <label for="com_distance">Move distance</label>
+                <select id="com_distance" name="com_distance">
+                  <option value="">Select distance</option>
+                  <option value="local">Local (same city)</option>
+                  <option value="long">Long-distance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="conditional-group" data-conditional="packing-labor">
+              <p>Packing &amp; labor services (select all that apply):</p>
+              <div class="field">
+                <label for="labor_volume">Approximate volume or item description</label>
+                <input type="text" id="labor_volume" name="labor_volume" placeholder="e.g., 1-bedroom apartment contents">
+              </div>
+              <div class="field checkboxes">
+                <label><input type="checkbox" name="labor_services" value="packing"> Packing services</label>
+                <label><input type="checkbox" name="labor_services" value="unpacking"> Unpacking services</label>
+                <label><input type="checkbox" name="labor_services" value="loading"> Loading &amp; unloading</label>
+                <label><input type="checkbox" name="labor_services" value="labor-only"> Labor-only (no transportation)</label>
+                <label><input type="checkbox" name="labor_services" value="disassembly"> Furniture disassembly &amp; reassembly</label>
+              </div>
+            </div>
+
+            <div class="conditional-group" data-conditional="furniture">
+              <p>Furniture moving details:</p>
+              <div class="field">
+                <label for="fur_num_items">Number of furniture items</label>
+                <input type="number" id="fur_num_items" name="fur_num_items" min="1" placeholder="Number of items">
+              </div>
+              <div class="field">
+                <label for="fur_description">Item description</label>
+                <textarea id="fur_description" name="fur_description" rows="3" placeholder="Describe the furniture items (e.g., sofa, dining table, piano)"></textarea>
+              </div>
+              <div class="field">
+                <label for="fur_job_type">Job type</label>
+                <select id="fur_job_type" name="fur_job_type">
+                  <option value="">Select job type</option>
+                  <option value="individual">Individual furniture move</option>
+                  <option value="delivery">Furniture delivery</option>
+                  <option value="pickup-delivery">Pickup &amp; delivery between addresses</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Moving Information -->
+          <fieldset class="form-step hidden" id="step-2" data-step="2">
+            <legend>Step 2 of 4 &mdash; Moving Information</legend>
+            <p>When and where are you moving?</p>
+
+            <div class="field">
+              <label for="origin_zip">Origin ZIP Code <span class="req">*</span></label>
+              <input type="text" id="origin_zip" name="origin_zip" required placeholder="e.g., 80202" pattern="[0-9]{5}">
+              <span id="origin_zip-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="destination_zip">Destination ZIP Code</label>
+              <input type="text" id="destination_zip" name="destination_zip" placeholder="e.g., 80202" pattern="[0-9]{5}">
+              <span id="destination_zip-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="move_date">Preferred moving date <span class="req">*</span></label>
+              <input type="date" id="move_date" name="move_date" required>
+              <span id="move_date-error" class="form-error"></span>
+            </div>
+
+            <div class="field checkboxes">
+              <label><input type="checkbox" name="flexible_date" value="yes"> Flexible moving date</label>
+            </div>
+
+            <div class="field">
+              <label for="property_size">Property size (optional)</label>
+              <input type="text" id="property_size" name="property_size" placeholder="e.g., 1,500 sq ft">
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Moving Requirements -->
+          <fieldset class="form-step hidden" id="step-3" data-step="3">
+            <legend>Step 3 of 4 &mdash; Moving Requirements</legend>
+            <p>What additional help do you need?</p>
+
+            <div class="field checkboxes">
+              <label><input type="checkbox" name="req_packing" value="yes"> Packing services</label>
+              <label><input type="checkbox" name="req_unpacking" value="yes"> Unpacking services</label>
+              <label><input type="checkbox" name="req_disassembly" value="yes"> Furniture disassembly &amp; reassembly</label>
+            </div>
+
+            <div class="field checkboxes">
+              <label><input type="checkbox" name="req_stairs" value="yes"> Stairs at origin or destination</label>
+              <label><input type="checkbox" name="req_elevator" value="yes"> Elevator available</label>
+              <label><input type="checkbox" name="req_long_distance_walk" value="yes"> Long walking distance from entrance to truck</label>
+            </div>
+
+            <div class="field checkboxes">
+              <label><input type="checkbox" name="req_special_items" value="yes"> Special or bulky items</label>
+            </div>
+
+            <div class="field" id="special_items_desc" style="display:none;">
+              <label for="special_items_description">Please describe special or bulky items</label>
+              <textarea id="special_items_description" name="special_items_description" rows="3"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="labor_hours">Estimated labor hours (optional)</label>
+              <input type="number" id="labor_hours" name="labor_hours" min="1" placeholder="e.g., 4">
+            </div>
+
+            <div class="field">
+              <label for="additional_info">Additional information</label>
+              <textarea id="additional_info" name="additional_info" rows="4" placeholder="Anything else we should know?"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Step 4: Contact Information -->
+          <fieldset class="form-step hidden" id="step-4" data-step="4">
+            <legend>Step 4 of 4 &mdash; Contact Information</legend>
+            <p>How can we reach you?</p>
+
+            <div class="field">
+              <label for="first_name">First Name <span class="req">*</span></label>
+              <input type="text" id="first_name" name="first_name" required placeholder="John">
+              <span id="first_name-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="last_name">Last Name <span class="req">*</span></label>
+              <input type="text" id="last_name" name="last_name" required placeholder="Doe">
+              <span id="last_name-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="name@example.com">
+              <span id="email-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="+1-XXX-XXX-XXXX">
+              <span id="phone-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="contact_method">Preferred contact method <span class="req">*</span></label>
+              <select id="contact_method" name="contact_method" required>
+                <option value="">Select contact method</option>
+                <option value="phone">Phone</option>
+                <option value="email">Email</option>
+              </select>
+              <span id="contact_method-error" class="form-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="comments">Additional comments</label>
+              <textarea id="comments" name="comments" rows="4"></textarea>
+            </div>
+
+            <div class="field checkboxes consent">
+              <label>
+                <input type="checkbox" name="privacy_consent" value="yes" required>
+                I agree to the <a href="#">privacy policy</a> and consent to being contacted about my move.
+                <span class="req">*</span>
+              </label>
+              <span id="privacy_consent-error" class="form-error"></span>
+              <p class="placeholder">Privacy policy link to be supplied by the company.</p>
+            </div>
+          </fieldset>
+
+          <div class="form-navigation">
+            <button type="button" class="btn" id="prev-btn">&larr; Previous</button>
+            <button type="button" class="btn btn-primary" id="next-btn">Next &rarr;</button>
+            <button type="submit" class="btn btn-primary" id="submit-btn" style="display:none;">SUBMIT MY REQUEST</button>
+          </div>
+        </form>
+
+        <p class="calculator-disclaimer">An estimate is not a final quote. A form submission is not a booking or move confirmation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/en/" class="footer-logo">DR Moving Co.</a>
+          <p class="footer-slogan">Moving Your World.</p>
+        </div>
+        <nav class="footer-nav">
+          <h3>Site</h3>
+          <a href="/en/">Home</a>
+          <a href="/en/request-a-quote/">Request a Quote</a>
+        </nav>
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <p>Phone: <span class="placeholder">+1-XXX-XXX-XXXX</span></p>
+          <p>Email: <span class="placeholder">info@drmoving.example.com</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> DR Moving Co. All rights reserved.</p>
+        <p><a href="/es/">Espa&ntilde;ol</a> &bull; <span class="placeholder">Privacy Policy</span> &bull; <span class="placeholder">Terms &amp; Conditions</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="tel:+1-XXX-XXX-XXXX" class="call-button" aria-label="Call now">Call Now</a>
+
+  <script src="/public/js/config.js"></script>
+  <script src="/public/js/main.js"></script>
+  <script src="/public/js/navigation.js"></script>
+  <script src="/public/js/calculator.js"></script>
+  <script src="/public/js/quote-form.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
