@@ -1,0 +1,1230 @@
+/* DR Moving Co. — English homepage visual redesign.
+   Loaded ONLY by /en/index.html. Every rule is scoped to body.home-en so
+   that /es/, the quote form and the confirmation pages are untouched.
+   Vanilla CSS only. Loaded after main.css / components.css / responsive.css
+   so it wins any specificity ties. */
+
+/* ============================================================
+   1. Design tokens
+   ============================================================ */
+body.home-en {
+  --color-ink: #0B0B0C;
+  --color-ink-2: #17171A;
+  --color-gold: #F5C400;
+  --color-gold-dark: #C99E00;
+  --color-gold-deep: #7A6000;
+  --color-surface: #F6F6F4;
+  --color-line: #E4E4E1;
+  --color-muted: #55555C;
+  --font-display: "Arial Black", "Arial Bold", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --header-height: 76px;
+  --radius-lg: 18px;
+}
+
+/* ============================================================
+   2. Typography and section rhythm
+   ============================================================ */
+body.home-en h1,
+body.home-en h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-ink);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+body.home-en h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+
+body.home-en h3 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+body.home-en p {
+  color: var(--color-muted);
+}
+
+/* Consistent vertical rhythm + anchor offset under the sticky header. */
+body.home-en section {
+  padding: 5rem 0;
+}
+
+body.home-en section[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* Gold rule above every section heading. */
+body.home-en section > .container > h2::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  margin: 0 auto 1.25rem;
+}
+
+/* Centred section headings and lead paragraphs. */
+body.home-en section > .container > h2 {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 1rem;
+}
+
+body.home-en section > .container > p:not(:where(.placeholder, .calculator-disclaimer, .distance-note)) {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+}
+
+/* ============================================================
+   3. Links
+   ============================================================ */
+body.home-en a {
+  color: var(--color-ink);
+}
+
+body.home-en a:hover {
+  color: var(--color-gold-deep);
+}
+
+/* ============================================================
+   4. Buttons — pill shape, primary (gold) / secondary (outline) / link
+   ============================================================ */
+body.home-en .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.home-en .btn:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
+body.home-en .btn-primary,
+body.home-en .btn.btn-primary {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: 0 6px 18px rgba(245, 196, 0, 0.28);
+}
+
+body.home-en .btn-primary:hover,
+body.home-en .btn.btn-primary:hover {
+  background: var(--color-gold-dark);
+  border-color: var(--color-gold-dark);
+  color: var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(245, 196, 0, 0.32);
+}
+
+body.home-en .btn:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+body.home-en .btn:active {
+  transform: translateY(1px);
+}
+
+/* ============================================================
+   5. Header and navigation (desktop base layout)
+   ============================================================ */
+body.home-en header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+body.home-en header .container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-height);
+  flex-wrap: nowrap;
+  padding: 0 1.25rem;
+}
+
+body.home-en .logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+body.home-en .logo img {
+  width: 60px;
+  height: 60px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+/* Nav: inline row on desktop. */
+body.home-en .site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: auto;
+  border-top: none;
+  padding-top: 0;
+}
+
+body.home-en .site-nav a:not(.btn) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+body.home-en .site-nav a:not(.btn):hover {
+  color: var(--color-gold-deep);
+}
+
+body.home-en .site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+
+/* Language switch as a pill. */
+body.home-en .site-nav a.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body.home-en .site-nav a.language-switch:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
+body.home-en .site-nav .nav-cta {
+  padding: 0.65rem 1.4rem;
+  font-size: 0.875rem;
+}
+
+/* Hamburger toggle (hidden on desktop by the base rules). */
+body.home-en .menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+body.home-en .menu-toggle:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+body.home-en .menu-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 22px;
+}
+
+body.home-en .menu-toggle-bars span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+body.home-en .menu-toggle[aria-expanded="true"] .menu-toggle-bars span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+body.home-en .menu-toggle[aria-expanded="true"] .menu-toggle-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+body.home-en .menu-toggle[aria-expanded="true"] .menu-toggle-bars span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Lock the page behind the open mobile panel. */
+body.home-en.menu-open {
+  overflow: hidden;
+}
+
+/* ============================================================
+   6. Hero
+   ============================================================ */
+body.home-en .hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0;
+  background:
+    radial-gradient(900px 480px at 88% -10%, rgba(245, 196, 0, 0.2), transparent 62%),
+    linear-gradient(180deg, #0B0B0C 0%, #17171A 100%);
+}
+
+body.home-en .hero-grid {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+body.home-en .hero-content {
+  text-align: left;
+}
+
+/* Eyebrow pill. */
+body.home-en .hero-content::before {
+  content: "Colorado Moving Company";
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(245, 196, 0, 0.55);
+  border-radius: 999px;
+  background: rgba(245, 196, 0, 0.12);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+body.home-en .hero-content h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+
+body.home-en .hero .accent {
+  color: var(--color-gold);
+}
+
+body.home-en .hero-content p {
+  max-width: 33rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+body.home-en .hero-actions {
+  gap: 0.875rem;
+  margin-bottom: 0;
+}
+
+/* Secondary hero button on the dark background. */
+body.home-en .hero .btn:not(.btn-primary) {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+body.home-en .hero .btn:not(.btn-primary):hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+
+body.home-en .hero .btn:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+body.home-en .hero-support {
+  margin-top: 1.75rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.home-en .hero-image img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ============================================================
+   7. Benefits
+   ============================================================ */
+body.home-en .benefits {
+  background: var(--color-surface);
+}
+
+body.home-en .benefit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  list-style: none;
+}
+
+body.home-en .benefit-list li {
+  flex: none;
+  max-width: none;
+  padding: 1.6rem 1.4rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(11, 11, 12, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.home-en .benefit-list li:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 196, 0, 0.6);
+  box-shadow: 0 14px 30px rgba(11, 11, 12, 0.09);
+}
+
+body.home-en .benefit-list h3 {
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}
+
+body.home-en .benefit-list p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Circular gold icon badge. */
+body.home-en .benefit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: rgba(245, 196, 0, 0.16);
+  color: var(--color-gold-deep);
+}
+
+/* ============================================================
+   8. Services
+   ============================================================ */
+body.home-en .services {
+  background: #fff;
+}
+
+body.home-en .service-grid {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+body.home-en .service-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(11, 11, 12, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.home-en .service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 196, 0, 0.55);
+  box-shadow: 0 20px 44px rgba(11, 11, 12, 0.13);
+}
+
+body.home-en .service-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #eee;
+  transition: transform 0.4s ease;
+}
+
+body.home-en .service-card:hover img {
+  transform: scale(1.05);
+}
+
+body.home-en .service-card .card-body {
+  gap: 0.5rem;
+  padding: 1.5rem;
+  flex: 1;
+}
+
+body.home-en .service-card h3 {
+  font-size: 1.1875rem;
+}
+
+body.home-en .service-card .card-body p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+body.home-en .service-card ul {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+body.home-en .service-card li {
+  position: relative;
+  margin-bottom: 0.45rem;
+  padding-left: 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+body.home-en .service-card li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 900;
+  color: var(--color-gold-deep);
+}
+
+body.home-en .service-card .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+body.home-en .distance-note {
+  max-width: 640px;
+  margin: 2.5rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* ============================================================
+   9. How it works (dark band)
+   ============================================================ */
+body.home-en .how-it-works {
+  background: var(--color-ink);
+}
+
+body.home-en .how-it-works h2 {
+  color: #fff;
+}
+
+body.home-en .how-it-works > .container > p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+body.home-en .how-it-works .placeholder {
+  color: rgba(255, 255, 255, 0.55);
+  font-style: italic;
+}
+
+body.home-en .steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+body.home-en .step {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body.home-en .step:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(245, 196, 0, 0.5);
+}
+
+body.home-en .step-number {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 6px rgba(245, 196, 0, 0.14);
+}
+
+body.home-en .step h3 {
+  font-size: 1rem;
+  color: #fff;
+}
+
+body.home-en .step p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* ============================================================
+   10. Calculator
+   ============================================================ */
+body.home-en .calculator {
+  background: var(--color-surface);
+}
+
+body.home-en .calculator > .container {
+  max-width: 880px;
+}
+
+body.home-en #calculator {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  box-shadow: 0 14px 40px rgba(11, 11, 12, 0.07);
+}
+
+body.home-en .calculator .calculator-intro {
+  margin-bottom: 0;
+}
+
+body.home-en .calculator .calc-field label,
+body.home-en .calculator .calc-label {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+body.home-en .calculator .calc-field select,
+body.home-en .calculator .calc-field input,
+body.home-en .calculator .calc-field textarea {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.home-en .calculator .calc-field select:focus,
+body.home-en .calculator .calc-field input:focus,
+body.home-en .calculator .calc-field textarea:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.45);
+}
+
+body.home-en .calculator .calc-category {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--color-line);
+}
+
+body.home-en .calculator .calc-category legend {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+body.home-en .calculator .calc-checks {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  border-radius: 12px;
+}
+
+body.home-en .calculator .calc-checks label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+body.home-en .calculator .calculator-actions {
+  margin-top: 1.5rem;
+}
+
+body.home-en .calculator-pending {
+  border: 1px solid rgba(245, 196, 0, 0.55);
+  border-radius: 14px;
+  background: rgba(245, 196, 0, 0.1);
+  padding: 1.25rem;
+}
+
+body.home-en .calculator-pending p {
+  margin-bottom: 0.5rem;
+}
+
+body.home-en .calculator-pending p:last-child {
+  margin-bottom: 0;
+}
+
+body.home-en .calculator-disclaimer {
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ============================================================
+   11. Why choose us / service areas
+   ============================================================ */
+body.home-en .why-us {
+  background: #fff;
+}
+
+body.home-en .service-areas {
+  background: var(--color-surface);
+}
+
+body.home-en .benefit-grid {
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+body.home-en .benefit-card {
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.home-en .benefit-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+body.home-en .benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 196, 0, 0.55);
+  box-shadow: 0 14px 32px rgba(11, 11, 12, 0.09);
+}
+
+body.home-en .benefit-card:hover::before {
+  transform: scaleX(1);
+}
+
+body.home-en .benefit-card .benefit-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+}
+
+body.home-en .benefit-card h3 {
+  font-size: 1.0625rem;
+}
+
+body.home-en .benefit-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+body.home-en .service-areas .placeholder {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--color-line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ============================================================
+   12. FAQ
+   ============================================================ */
+body.home-en .faq {
+  background: #fff;
+}
+
+body.home-en .faq .faq-list {
+  gap: 0.875rem;
+  margin: 2.5rem auto 0;
+}
+
+body.home-en .faq details {
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.home-en .faq details:hover {
+  border-color: rgba(245, 196, 0, 0.55);
+}
+
+body.home-en .faq details[open] {
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 24px rgba(11, 11, 12, 0.07);
+}
+
+body.home-en .faq summary {
+  position: relative;
+  padding: 1.15rem 3.25rem 1.15rem 1.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+
+body.home-en .faq summary::-webkit-details-marker {
+  display: none;
+}
+
+body.home-en .faq summary:hover {
+  background: var(--color-surface);
+}
+
+body.home-en .faq summary:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -3px;
+}
+
+body.home-en .faq summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-gold-deep);
+}
+
+body.home-en .faq details[open] summary::after {
+  content: "\2212";
+}
+
+body.home-en .faq details p {
+  margin: 0;
+  padding: 0 1.35rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* ============================================================
+   13. Final CTA
+   ============================================================ */
+body.home-en .cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0B0B0C 0%, #17171A 55%, #2C2509 100%);
+}
+
+body.home-en .cta::after {
+  content: "";
+  position: absolute;
+  top: -170px;
+  right: -130px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 196, 0, 0.28), transparent 68%);
+  pointer-events: none;
+}
+
+body.home-en .cta > .container {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+body.home-en .cta h2 {
+  color: #fff;
+}
+
+body.home-en .cta > .container > p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2rem;
+}
+
+body.home-en .cta .btn-primary {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+body.home-en .cta .btn-primary:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+
+body.home-en .cta .btn:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* ============================================================
+   14. Footer
+   ============================================================ */
+body.home-en footer {
+  padding: 4rem 0 2rem;
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Undo the centred flex column from main.css. */
+body.home-en footer .container {
+  display: block;
+  text-align: left;
+}
+
+body.home-en .footer-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+body.home-en .footer-grid h3 {
+  margin-bottom: 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+body.home-en .footer-grid a {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+body.home-en .footer-grid a:hover {
+  color: var(--color-gold);
+  text-decoration: none;
+  transform: translateX(3px);
+}
+
+body.home-en .footer-brand .footer-logo {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+body.home-en .footer-brand .footer-logo img {
+  width: clamp(150px, 9vw, 104px);
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+body.home-en .footer-slogan {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+body.home-en .footer-contact p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+body.home-en .footer-contact .placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+body.home-en .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+body.home-en .footer-bottom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+body.home-en .footer-bottom a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+}
+
+body.home-en .footer-bottom a:hover {
+  color: var(--color-gold);
+}
+
+/* ============================================================
+   15. Floating call button
+   ============================================================ */
+body.home-en .call-button {
+  width: 56px;
+  height: 56px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  border: 2px solid #fff;
+  box-shadow: 0 8px 22px rgba(11, 11, 12, 0.28);
+}
+
+body.home-en .call-button:hover {
+  background: var(--color-gold-dark);
+}
+
+body.home-en .call-button-icon {
+  display: block;
+}
+
+/* ============================================================
+   16. Tablet and desktop refinements
+   ============================================================ */
+@media (min-width: 769px) {
+  body.home-en .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Four steps in a row. */
+  body.home-en .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================================
+   17. Mobile overrides (max-width 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  body.home-en section {
+    padding: 3.5rem 0;
+  }
+
+  body.home-en header .container {
+    height: 72px;
+    padding: 0 1rem;
+    gap: 0.75rem;
+  }
+
+  body.home-en .menu-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  /* Dropdown panel anchored below the header. */
+  body.home-en .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 0.5rem 1rem 1.25rem;
+    background: #fff;
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 20px 34px rgba(11, 11, 12, 0.16);
+  }
+
+  body.home-en .site-nav.open {
+    display: flex;
+  }
+
+  body.home-en .site-nav a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.5rem 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  body.home-en .site-nav a[aria-current="page"]::after {
+    display: none;
+  }
+
+  body.home-en .site-nav a[aria-current="page"] {
+    color: var(--color-gold-deep);
+  }
+
+  body.home-en .site-nav a.language-switch {
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 1rem;
+    padding: 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+  }
+
+  body.home-en .site-nav .nav-cta {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.95rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  /* Hero */
+  body.home-en .hero {
+    padding: 3.5rem 0;
+  }
+
+  body.home-en .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    text-align: left;
+  }
+
+  body.home-en .hero-content {
+    text-align: left;
+  }
+
+  body.home-en .hero-content h1 {
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+  }
+
+  body.home-en .hero-content p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  body.home-en .hero-actions {
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.home-en .hero-actions .btn {
+    width: 100%;
+  }
+
+  /* Keep the headline and CTAs above the fold on small screens. */
+  body.home-en .hero-image {
+    order: 0;
+  }
+
+  /* Steps stack vertically on small screens. */
+  body.home-en .steps {
+    grid-template-columns: 1fr;
+  }
+
+  /* Calculator card padding. */
+  body.home-en #calculator {
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+
+  body.home-en .calculator .calculator-actions .btn {
+    width: 100%;
+  }
+
+  /* Footer stacks. */
+  body.home-en .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  body.home-en .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  body.home-en .cta .btn-primary {
+    width: 100%;
+  }
+}
