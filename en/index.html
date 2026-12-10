@@ -18,13 +18,13 @@
   <link rel="stylesheet" href="/public/css/main.css">
   <link rel="stylesheet" href="/public/css/components.css">
   <link rel="stylesheet" href="/public/css/responsive.css">
-  <link rel="stylesheet" href="/public/css/en-home.css">
+  <link rel="stylesheet" href="/public/css/home.css">
 </head>
-<body class="home-en">
+<body class="home">
   <header>
     <div class="container">
       <a href="/en/" class="logo"><img src="/public/imgs/favicon.png" alt="DR Moving Co. logo" width="60" height="60"></a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-label-open="Open menu" data-label-close="Close menu">
         <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
@@ -43,6 +43,7 @@
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content">
+          <span class="hero-eyebrow">Colorado Moving Company</span>
           <h1>Moving Doesn't Have to Be <span class="accent">Stressful.</span></h1>
           <p>Whether you're moving across town or across Colorado, DR Moving Co. is here to make your move easier, smoother, and more convenient.</p>
           <div class="hero-actions">
@@ -495,7 +496,7 @@
 
   <script src="/public/js/config.js"></script>
   <script src="/public/js/main.js"></script>
-  <script src="/public/js/en-home.js"></script>
+  <script src="/public/js/home.js"></script>
   <script src="/public/js/calculator-config.js"></script>
   <script src="/public/js/calculator.js"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

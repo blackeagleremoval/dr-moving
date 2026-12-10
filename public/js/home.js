@@ -1,12 +1,12 @@
-// DR Moving Co. — Home (EN) navigation behavior.
+// DR Moving Co. — Homepage navigation behavior (EN + ES).
 // Mobile menu: toggle, Escape, outside click, resize reset and scroll lock.
-// Scoped to this page (loaded only by /en/index.html). Vanilla JS only.
+// Loaded only by /en/index.html and /es/index.html. Vanilla JS only.
 (function () {
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
-    // Only run on the redesigned English homepage.
-    if (!document.body.classList.contains('home-en')) {
+    // Only run on the redesigned homepage.
+    if (!document.body.classList.contains('home')) {
       return;
     }
 
@@ -18,7 +18,13 @@
       return;
     }
 
-    var desktopQuery = window.matchMedia('(min-width: 769px)');
+    // Menu labels come from the page so each language ships its own copy;
+    // no menu wording is hardcoded here.
+    var openLabel = toggle.getAttribute('data-label-open');
+    var closeLabel = toggle.getAttribute('data-label-close');
+
+    // The desktop layout starts at 1024px; below that the panel is used.
+    var desktopQuery = window.matchMedia('(min-width: 1024px)');
 
     function isOpen() {
       return toggle.getAttribute('aria-expanded') === 'true';
@@ -26,14 +32,18 @@
 
     function openMenu() {
       toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Close menu');
+      if (closeLabel) {
+        toggle.setAttribute('aria-label', closeLabel);
+      }
       nav.classList.add('open');
       document.body.classList.add('menu-open');
     }
 
     function closeMenu(returnFocus) {
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
+      if (openLabel) {
+        toggle.setAttribute('aria-label', openLabel);
+      }
       nav.classList.remove('open');
       document.body.classList.remove('menu-open');
       if (returnFocus) {

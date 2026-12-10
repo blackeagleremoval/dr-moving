@@ -1,10 +1,12 @@
-# DR Moving Co. — Rediseño visual de `en/index.html`
+# DR Moving Co. — Rediseño visual de las portadas `/en/` y `/es/`
 
-> **Estado: EJECUTADO + AJUSTADO** (§5 = ejecución y verificación,
-> §6 = ronda de 9 ajustes, §7 = ronda de ajustes del footer).
+> **Estado: EJECUTADO + AJUSTADO en `/en/`; PLANIFICADO en `/es/`.**
+> §5 = ejecución y verificación · §6 = ronda de 9 ajustes · §7 = ronda de
+> ajustes del footer · **§8 = plan de extensión a `/es/` (documentado antes
+> de ejecutar, pendiente)**.
 >
-> Documento de trabajo del rediseño visual enfocado en la página en inglés
-> (`en/index.html`). No cubre cambios de contenido, precios, ni lógica de
+> Documento de trabajo del rediseño visual de las páginas de inicio en
+> inglés y español. No cubre cambios de contenido, precios, ni lógica de
 > negocio.
 
 ---
@@ -13,25 +15,27 @@
 
 | In scope | Fuera de alcance |
 |---|---|
-| `en/index.html` (markup de cabecera, clases, enlaces de CSS/JS) | Textos y contenido editorial |
-| Archivo nuevo `public/css/en-home.css` | Precios, estimaciones, lógica del calculador |
-| Archivo nuevo `public/js/en-home.js` | Teléfono placeholder, email, datos de contacto |
-| Resto del HTML de la página (clases/efectos visuales) | `/es/`, formularios de solicitud, páginas de confirmación |
+| `en/index.html` (markup de cabecera, clases, enlaces de CSS/JS) — **ejecutado** | Textos y contenido editorial |
+| `es/index.html` — **previsto en §8** | Precios, estimaciones, lógica del calculador |
+| Archivo `public/css/en-home.css` → **renombrado a `home.css` en §8** | Teléfono placeholder, email, datos de contacto |
+| Archivo `public/js/en-home.js` → **renombrado a `home.js` en §8** | Formularios de solicitud y páginas de confirmación |
+| Resto del HTML de las dos portadas (clases/efectos visuales) | |
 
 **Regla central:** los CSS compartidos (`main.css`, `components.css`,
-`responsive.css`) y `navigation.js` **no se modifican**, de modo que `/es/` y
-las páginas de formulario conservan su aspecto actual. Todo lo nuevo vive en
-archivos dedicados y se carga solo desde `en/index.html`.
+`responsive.css`) y `navigation.js` **no se modifican**, de modo que las
+páginas de formulario conservan su aspecto actual. Todo lo nuevo vive en
+archivos dedicados y se carga solo desde las dos portadas.
 
-**Mecanismo de aislamiento:**
+**Mecanismo de aislamiento** (nombre actual hasta que se ejecute §8):
 
-- `en/index.html` gana `class="home-en"` en `<body>`.
-- Todas las reglas nuevas usan el prefijo `body.home-en` (o selectores
-  descendientes de `body.home-en`), de modo que no se aplican en otras páginas.
-- Se añade `<link rel="stylesheet" href="/public/css/en-home.css">` **después**
-  de los tres CSS existentes, para que sus reglas ganen en cascada.
-- `navigation.js` se reemplaza por `en-home.js` en esta página. Las demás
-  páginas siguen cargando `navigation.js` sin cambios.
+- La portada gana `class="home-en"` en `<body>` → **`class="home"` tras §8**.
+- Todas las reglas nuevas usan el prefijo `body.home-en` → **`body.home`
+  tras §8** (182 ocurrencias), de modo que no se aplican en otras páginas.
+- Se añade `<link rel="stylesheet" href="/public/css/en-home.css">`
+  → **`/public/css/home.css` tras §8**, después de los tres CSS existentes,
+  para que sus reglas ganen en cascada.
+- `navigation.js` se reemplaza por `en-home.js` → **`home.js` tras §8** en
+  estas páginas. Las demás siguen cargando `navigation.js` sin cambios.
 
 ---
 
@@ -395,3 +399,136 @@ había que tocar 3 secciones no pedidas. Se eligió el cambio literal.
 alrededor del anillo dorado (artefactos de compresión). Si llega a notarse,
 la solución es un PNG del asset **aportado por el dueño**: no se generan
 assets nuevos en este proyecto.
+
+---
+
+## 8. Plan de extensión del rediseño a `/es/` (documentado, pendiente)
+
+> **Estado: PLANIFICADO — aún no ejecutado.** Este apartado se escribió
+> *antes* de tocar código. Al ejecutarlo se marcará como ejecutado y se
+> añadirá la tabla de verificación real.
+
+### 8.1 Enfoque elegido y por qué
+
+En vez de repetir sobre `/es/` los cambios de §3 y §6, se **copia la portada
+ya rediseñada y se sustituyen los textos**:
+
+```
+/en/index.html  →  /es/index-es.html  →  (swap de textos/URLs)  →  /es/index.html
+```
+
+**Verificación previa que lo justifica:** `/es/index.html` actual tiene
+**estructura idéntica** a `/en/index.html` — mismas secciones, mismas clases,
+mismos `id`/`name` del calculador, mismo orden. Solo difieren en `lang`,
+URLs, IDs de anclas y textos. Por tanto no se pierde contenido.
+
+**Ahorro:** se reutiliza el 100 % del trabajo de §3, §5, §6 y §7 (≈1230 líneas
+de CSS + markup de cabecera + iconos + lógica de menú) sin reescribirlo.
+
+### 8.2 Tres problemas que la copia "tal cual" habría traído
+
+Detectados en la inspección previa; hay que resolverlos **antes** de copiar.
+
+| # | Problema | Ubicación | Solución |
+|---|---|---|---|
+| 1 | Texto en **inglés hardcodeado en CSS**: `content: "Colorado Moving Company"` (el eyebrow del hero). En `/es/` se vería en inglés. | `en-home.css:338` | **Mover el eyebrow al HTML.** `.hero-content::before` pasa a ser el elemento `.hero-eyebrow`. EN: `Colorado Moving Company` · ES: `Compañía de Mudanzas en Colorado`. Además es mejor práctica: el contenido no debe vivir en CSS. |
+| 2 | `aria-label` en **inglés hardcodeado en JS**: `'Close menu'` / `'Open menu'`. | `en-home.js:29,36` | Leerlo de `data-label-open` / `data-label-close` en el botón. EN: `Open menu`/`Close menu` · ES: `Abrir menú`/`Cerrar menú`. |
+| 3 | **Naming:** una página española con `class="home-en"` cargando `en-home.css` funcionaría, pero es una trampa de mantenimiento. | 2 HTML + 2 assets | Renombrar a neutro (§8.3). Verificado que **solo `en/index.html`** referencia estos archivos, así que el renombrado es seguro. |
+
+### 8.3 Renombrado a naming neutro
+
+| Antes | Después |
+|---|---|
+| `public/css/en-home.css` | `public/css/home.css` |
+| `public/js/en-home.js` | `public/js/home.js` |
+| `body.home-en` (182 ocurrencias en CSS) | `body.home` |
+| `classList.contains('home-en')` (1 en JS) | `'home'` |
+| `<body class="home-en">` (en ambos HTML) | `<body class="home">` |
+| `<link href="/public/css/en-home.css">` | `<link href="/public/css/home.css">` |
+| `<script src="/public/js/en-home.js">` | `<script src="/public/js/home.js">` |
+
+Colisión de clase: comprobado que **ningún CSS compartido** (`main.css`,
+`components.css`, `responsive.css`) define `.home`. La especificidad
+`body.home` (0,1,1) es idéntica a `body.home-en`, así que todas las reglas
+siguen ganando igual.
+
+### 8.4 Hallazgo: el header se desborda en tablet (769–1165 px)
+
+Cálculo del ancho de la barra (≥769 px aplica el layout de escritorio con
+`flex-wrap: nowrap`):
+
+| Rango | ¿Cabe? |
+|---|---|
+| EN, 769–986 px | ❌ desborda (~946 px necesarios) |
+| ES, 769–1165 px | ❌ desborda (~1125 px necesarios, texto mucho más largo) |
+
+Provoca scroll horizontal. No se detectó antes porque las pruebas se hicieron
+a 375 px y a ancho completo. **Afecta a ambos idiomas; el español lo sufre
+más** ("¿Por Qué Elegirnos?" + "Solicitar Presupuesto Gratis").
+
+**Decisión:** corregirlo. Se aprobó originalmente un ajuste aditivo de
+gap/fuente/CTA, pero al calcularlo resultó **insuficiente**: ahorra ~130 px,
+mientras que en 769 px hay 729 px disponibles y el español necesita ~992 px.
+Se aplica por tanto un fix en dos partes:
+
+1. **Subir el breakpoint del menú de 769 px → 1024 px.** Solo se mueven a un
+   bloque nuevo `@media (max-width: 1023px)` las reglas de **header / nav /
+   toggle**; el contenido (hero, pasos, calculador, footer) **se queda en
+   768 px** para no alterar su comportamiento. Requiere
+   `display: inline-flex !important` en `.menu-toggle` para ganarle al
+   `!important` de `components.css` (misma importancia → gana la mayor
+   especificidad `body.home .menu-toggle` + el archivo que va después).
+2. **Ajuste fino en `1024–1279 px`**: gap del contenedor y de la nav, fuente
+   de la nav, píldora de idioma y padding/fuente del CTA → el español baja a
+   ~900 px frente a 984 px disponibles ✓.
+3. `home.js`: `matchMedia('(min-width: 769px)')` → `'(min-width: 1024px)'`.
+
+Queda así el menú desplegable en tablet, donde el espacio no da para la barra
+completa.
+
+### 8.5 IDs de anclas: se conservan los españoles
+
+Las secciones tienen anclas distintas por idioma:
+
+| EN (llega con la copia) | ES (se conserva) |
+|---|---|
+| `#services` | `#servicios` |
+| `#how-it-works` | `#como-funciona` |
+| `#why-us` | `#por-que-nosotros` |
+| `#service-areas` | `#zonas-servicio` |
+| `#faq` | `#preguntas-frecuentes` |
+
+Se traducen de vuelta (5 `id` + sus `href`). **Todas las referencias están en
+el propio `/es/index.html`**, así que es un mapeo cerrado y seguro. Se
+conservan las URLs existentes.
+
+Comprobado: `sitemap.xml` **no** referencia anclas (solo `/es/` y
+`/es/solicitar-presupuesto/`), y ningún otro HTML enlaza a `/es/#…`.
+
+### 8.6 Pasos de ejecución
+
+| # | Paso | Archivo |
+|---|---|---|
+| 1 | Añadir `.hero-eyebrow` al HTML y quitarle el `content` al CSS | `en/index.html`, `en-home.css` |
+| 2 | `aria-label` del menú desde `data-label-*` | `en-home.js`, `en/index.html` |
+| 3 | Renombrado: `body.home-en` → `body.home`, comentarios, y reglas del breakpoint 1024 | `en-home.css` |
+| 4 | Renombrar archivos y ajustar la guardia de la clase | `home.css`, `home.js` |
+| 5 | Actualizar enlaces de assets y `<body>` | `en/index.html` |
+| 6 | **Copia**: `/en/index.html` → `/es/index-es.html` | — |
+| 7 | **Swap de textos**: español actual + `lang="es"`, URLs `/es/…`, switcher → `English`/`/en/`, `alt`/`aria-label` en español, eyebrow en español, `<span class="accent">complicado.</span>`, IDs de ancla españoles | `es/index-es.html` |
+| 8 | Borrar `/es/index.html` y renombrar `index-es.html` → `index.html` | `es/` |
+| 9 | Documentar la ejecución y actualizar el estado de §1 y §8 | `redesign.md` |
+
+### 8.7 Verificación prevista
+
+- `grep home-en` y `grep en-home` → **0 ocurrencias** en todo el repo.
+- CSS balanceado (recuento de llaves) y `node --check` en ambos JS.
+- `/es/` y `/en/` → **200**, con `class="home"` y los assets nuevos.
+- **`id`/`name` del calculador idénticos entre EN y ES** (comparación
+  automática) — crítico, ambas páginas comparten `calculator.js`.
+- Anclas ES: cada `href="#…"` tiene su `id` correspondiente.
+- Sin restos de inglés en `/es/` (eyebrow, `aria-label`, nav, CTA).
+- Regresión EN: mismos enlaces, mismo menú, sin desborde nuevo; probar en
+  375 / 768 / 1024 / 1440 px.
+- `/es/solicitar-presupuesto/`, los formularios y las páginas de
+  confirmación siguen **byte-idénticos**.
