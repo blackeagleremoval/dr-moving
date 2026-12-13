@@ -1,0 +1,541 @@
+/* DR Moving Co. — Quote flow + error pages (EN + ES):
+   en/request-a-quote/, es/solicitar-presupuesto/, their confirmation
+   pages en/request-received/, es/solicitud-recibida/, and the shared
+   root /404.html (single error page for both languages).
+   Loaded AFTER home.css so its rules win the cascade. Every rule is
+   scoped to body.home (all these pages carry that class to reuse the
+   shared header/menu/footer design) and to page-specific classes, so no
+   other page is affected. Contains no language-specific text: all
+   pages share it as-is.
+   No changes to quote-form.js: ids, names, classes and inline styles
+   used by the script are preserved. Vanilla CSS only. */
+
+/* ============================================================
+   1. Compact page hero
+   ============================================================ */
+body.home .page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.75rem 0;
+  text-align: center;
+  background:
+    radial-gradient(760px 340px at 85% -30%, rgba(245, 196, 0, 0.22), transparent 65%),
+    linear-gradient(180deg, #0B0B0C 0%, #17171A 100%);
+}
+
+body.home .page-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.9rem, 4.6vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+body.home .page-hero .accent {
+  color: var(--color-gold);
+}
+
+/* Status chip (confirmation pages). Same pill as the step kicker, but
+   gold on the dark hero instead of gold-deep on white. */
+body.home .page-hero .page-hero-kicker {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(245, 196, 0, 0.55);
+  border-radius: 999px;
+  background: rgba(245, 196, 0, 0.14);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+body.home .page-hero .page-hero-lead {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ============================================================
+   2. Quote page shell
+   ============================================================ */
+body.home .quote-page {
+  padding: 3.5rem 0 4.5rem;
+  background: var(--color-surface);
+}
+
+body.home .quote-page > .container {
+  max-width: 760px;
+}
+
+body.home .quote-page > .container > h2 {
+  margin-bottom: 1.75rem;
+}
+
+/* Calculator-to-form handoff note: keep it as a readable banner instead
+   of the centred section lead that home.css gives to direct <p> children. */
+body.home .quote-page .calc-handoff-note {
+  max-width: none;
+  margin: 0 auto 1.5rem;
+  font-size: 0.9375rem;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+/* ============================================================
+   3. Form card
+   ============================================================ */
+body.home .quote-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: none;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px rgba(11, 11, 12, 0.08);
+}
+
+/* Reset the browser-default fieldset box (main.css does not reset it). */
+body.home .quote-page .form-step {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+}
+
+body.home .quote-page .form-step > p {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   4. Progress
+   ============================================================ */
+body.home .quote-page .form-progress {
+  margin-bottom: 0;
+}
+
+body.home .quote-page .progress-track {
+  height: 10px;
+  margin-bottom: 0;
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+body.home .quote-page .progress-fill {
+  background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+body.home .quote-page .step-indicator {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Empty live region must not take a flex slot in the card. */
+body.home .quote-page #form-status {
+  display: none;
+}
+
+body.home .quote-page #form-status:not(:empty) {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid #f2c4ca;
+  border-radius: 10px;
+  background: #fdf0f2;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #8a0019;
+}
+
+/* ============================================================
+   5. Step headers (legend)
+   ============================================================ */
+body.home .quote-page legend {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: inherit;
+}
+
+body.home .quote-page legend .step-kicker {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(245, 196, 0, 0.55);
+  border-radius: 999px;
+  background: rgba(245, 196, 0, 0.14);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+body.home .quote-page legend .step-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+/* ============================================================
+   6. Fields
+   ============================================================ */
+body.home .quote-page .field {
+  margin-bottom: 1.15rem;
+}
+
+body.home .quote-page .form-step > .field:last-child {
+  margin-bottom: 0;
+}
+
+body.home .quote-page .field label {
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+body.home .quote-page .field input,
+body.home .quote-page .field select,
+body.home .quote-page .field textarea {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.home .quote-page .field input:hover,
+body.home .quote-page .field select:hover,
+body.home .quote-page .field textarea:hover {
+  border-color: #C9C9C4;
+}
+
+/* Focus: dark ring (contrast) with a gold inner glow (brand). Replaces
+   the components.css focus that left a transparent border. */
+body.home .quote-page .field input:focus,
+body.home .quote-page .field select:focus,
+body.home .quote-page .field textarea:focus {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-gold);
+}
+
+/* Selects with a CSS chevron so they do not rely on the OS widget. */
+body.home .quote-page .field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%230B0B0C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.95rem center / 13px auto;
+  cursor: pointer;
+}
+
+body.home .quote-page .field textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+/* Invalid state must stay visible above the base border. background-color
+   only, so the chevron background-image on selects is preserved. */
+body.home .quote-page .field input[aria-invalid="true"],
+body.home .quote-page .field select[aria-invalid="true"],
+body.home .quote-page .field textarea[aria-invalid="true"] {
+  border-color: #b00020;
+  background-color: #fff7f8;
+}
+
+body.home .quote-page .req {
+  color: #b00020;
+}
+
+/* ============================================================
+   7. Checkboxes
+   ============================================================ */
+body.home .quote-page .field.checkboxes {
+  gap: 0.5rem;
+}
+
+body.home .quote-page .field.checkboxes label {
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+body.home .quote-page .field.checkboxes label:hover {
+  border-color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+body.home .quote-page .field.checkboxes label input[type="checkbox"] {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  border: 2px solid var(--color-ink);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.home .quote-page .field.checkboxes label input[type="checkbox"]:checked {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+body.home .quote-page .field.checkboxes label input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--color-gold);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+body.home .quote-page .field.checkboxes label input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+body.home .quote-page .field.consent label {
+  align-items: flex-start;
+  font-weight: 500;
+}
+
+body.home .quote-page .field.consent .placeholder {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+}
+
+/* ============================================================
+   8. Conditional groups
+   ============================================================ */
+body.home .quote-page .conditional-group {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+body.home .quote-page .conditional-group > p {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+body.home .quote-page .conditional-group .field:last-child {
+  margin-bottom: 0;
+}
+
+/* Checkbox rows inside a conditional panel sit on the surface colour. */
+body.home .quote-page .conditional-group .field.checkboxes label {
+  background: #fff;
+}
+
+/* ============================================================
+   9. Errors — components.css ends with `.form-error { display: none }`,
+   which hid every field-level message. Show it only when it has text.
+   ============================================================ */
+body.home .quote-page .form-error {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #b00020;
+}
+
+body.home .quote-page .form-error:empty {
+  display: none;
+}
+
+/* ============================================================
+   10. Disclaimer
+   ============================================================ */
+body.home .quote-page .calculator-disclaimer {
+  max-width: 640px;
+  margin: 1.75rem auto 0;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ============================================================
+   11. Form navigation
+   ============================================================ */
+body.home .quote-page .form-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+body.home .quote-page .form-navigation .btn {
+  min-width: 150px;
+}
+
+/* "Next" is disabled until the step validates; keep it legible but inert. */
+body.home .quote-page .form-navigation .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+body.home .quote-page .form-navigation .btn:disabled:hover {
+  background: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  transform: none;
+  box-shadow: none;
+}
+
+body.home .quote-page .form-navigation .btn-primary:disabled:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* ============================================================
+   12. Step transition (skipped when prefers-reduced-motion is set —
+   responsive.css also neutralises durations globally)
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  body.home .quote-page .form-step:not(.hidden) {
+    animation: quote-step-in 0.28s ease both;
+  }
+}
+
+@keyframes quote-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   13. Confirmation pages (/en/request-received/, /es/solicitud-recibida/)
+   The hero above supplies the status chip, h1 and lead; this section
+   holds the legal disclaimer + return CTA as a centred white card.
+   ============================================================ */
+body.home .confirmation {
+  padding: 4rem 0 5rem;
+  background: var(--color-surface);
+}
+
+body.home .confirmation .confirmation-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px rgba(11, 11, 12, 0.08);
+  text-align: center;
+}
+
+body.home .confirmation .confirmation-card p {
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+body.home .confirmation .confirmation-card .confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   14. Responsive
+   ============================================================ */
+@media (max-width: 768px) {
+  body.home .page-hero {
+    padding: 2rem 0;
+  }
+
+  body.home .quote-page {
+    padding: 3rem 0 6.5rem; /* clearance for the floating call button */
+  }
+
+  body.home .quote-page form {
+    gap: 1.25rem;
+  }
+
+  body.home .confirmation {
+    padding: 3rem 0 6.5rem; /* clearance for the floating call button */
+  }
+}
+
+@media (max-width: 560px) {
+  /* Previous stays in the first column; Next/Submit get their own row. */
+  body.home .quote-page .form-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body.home .quote-page .form-navigation .btn {
+    min-width: 0;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  body.home .quote-page .form-navigation #submit-btn {
+    grid-column: 1 / -1;
+  }
+
+  body.home .quote-page .conditional-group {
+    padding: 1rem;
+  }
+}

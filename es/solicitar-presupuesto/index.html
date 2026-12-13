@@ -14,28 +14,40 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="/es/solicitar-presupuesto/">
   <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/public/imgs/favicon.png">
   <link rel="stylesheet" href="/public/css/main.css">
   <link rel="stylesheet" href="/public/css/components.css">
   <link rel="stylesheet" href="/public/css/responsive.css">
+  <link rel="stylesheet" href="/public/css/home.css">
+  <link rel="stylesheet" href="/public/css/quote.css">
 </head>
-<body>
+<body class="home">
   <header>
     <div class="container">
-      <a href="/es/" class="logo"><img src="/public/imgs/icon.jpeg" alt="DR Moving Co. logo"></a>
-      <nav>
+      <a href="/es/" class="logo"><img src="/public/imgs/favicon.png" alt="Logotipo de DR Moving Co." width="60" height="60"></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav" data-label-open="Abrir menú" data-label-close="Cerrar menú">
+        <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
         <a href="/es/">Inicio</a>
         <a href="/es/solicitar-presupuesto/" aria-current="page">Solicitar Presupuesto</a>
-        <a href="/en/">English</a>
+        <a href="/en/" class="language-switch">English</a>
+        <a href="/es/solicitar-presupuesto/" class="btn btn-primary nav-cta">Solicitar Presupuesto Gratis</a>
       </nav>
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
     </div>
   </header>
 
   <main id="main-content">
+    <section class="page-hero" aria-label="Solicitar presupuesto">
+      <div class="container">
+        <h1>Solicita tu <span class="accent">presupuesto</span></h1>
+        <p class="page-hero-lead">Cu&eacute;ntanos un poco sobre tu mudanza. Mientras m&aacute;s detalles nos proporciones, mejor podremos comprender tus necesidades y preparar una estimaci&oacute;n adecuada.</p>
+      </div>
+    </section>
+
     <section class="quote-page" aria-label="Formulario de solicitud de presupuesto">
       <div class="container">
-        <h1>Vamos a planificar tu mudanza.</h1>
-        <p>Cu&eacute;ntanos un poco sobre tu mudanza. Mientras m&aacute;s detalles nos proporciones, mejor podremos comprender tus necesidades y preparar una estimaci&oacute;n adecuada.</p>
+        <h2>Vamos a planificar tu mudanza.</h2>
         <p id="calculator-estimate-note" class="calc-handoff-note" hidden></p>
 
         <form id="quote-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID_PLACEHOLDER" method="POST">
@@ -56,7 +68,7 @@
 
           <!-- Paso 1: Tipo de servicio -->
           <fieldset class="form-step" id="step-1" data-step="1">
-            <legend>Paso 1 de 4 &mdash; Tipo de servicio</legend>
+            <legend><span class="step-kicker">Paso 1 de 4</span><span class="step-title">Tipo de servicio</span></legend>
             <p>¿Qu&eacute; tipo de servicio de mudanza necesitas?</p>
 
             <div class="field">
@@ -169,7 +181,7 @@
 
           <!-- Paso 2: Información de la mudanza -->
           <fieldset class="form-step hidden" id="step-2" data-step="2">
-            <legend>Paso 2 de 4 &mdash; Información de la Mudanza</legend>
+            <legend><span class="step-kicker">Paso 2 de 4</span><span class="step-title">Información de la Mudanza</span></legend>
             <p>¿Cuándo y dónde te mudas?</p>
 
             <div class="field">
@@ -202,7 +214,7 @@
 
           <!-- Paso 3: Requisitos de la mudanza -->
           <fieldset class="form-step hidden" id="step-3" data-step="3">
-            <legend>Paso 3 de 4 &mdash; Requisitos de la Mudanza</legend>
+            <legend><span class="step-kicker">Paso 3 de 4</span><span class="step-title">Requisitos de la Mudanza</span></legend>
             <p>¿Qué ayuda adicional necesitas?</p>
 
             <div class="field checkboxes">
@@ -239,7 +251,7 @@
 
           <!-- Paso 4: Información de contacto -->
           <fieldset class="form-step hidden" id="step-4" data-step="4">
-            <legend>Paso 4 de 4 &mdash; Información de Contacto</legend>
+            <legend><span class="step-kicker">Paso 4 de 4</span><span class="step-title">Información de Contacto</span></legend>
             <p>¿Cómo podemos contactarte?</p>
 
             <div class="field">
@@ -308,18 +320,30 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/es/" class="footer-logo">DR Moving Co.</a>
+          <a href="/es/" class="footer-logo"><img src="/public/imgs/icon.jpeg" alt="Logotipo de DR Moving Co." width="100" height="100"></a>
           <p class="footer-slogan">Moving Your World.</p>
         </div>
         <nav class="footer-nav">
           <h3>Sitio</h3>
           <a href="/es/">Inicio</a>
+          <a href="/es/#servicios">Servicios</a>
+          <a href="/es/#como-funciona">Cómo Funciona</a>
+          <a href="/es/#por-que-nosotros">¿Por Qué Elegirnos?</a>
           <a href="/es/solicitar-presupuesto/">Solicitar Presupuesto</a>
+        </nav>
+        <nav class="footer-services">
+          <h3>Categorías de servicio</h3>
+          <a href="/es/#servicios">Mudanzas Residenciales</a>
+          <a href="/es/#servicios">Mudanzas Comerciales y de Oficinas</a>
+          <a href="/es/#servicios">Empaque y Asistencia para Mudanzas</a>
+          <a href="/es/#servicios">Transporte y Entrega de Muebles</a>
         </nav>
         <div class="footer-contact">
           <h3>Contacto</h3>
           <p>Teléfono: <span class="placeholder">+1-XXX-XXX-XXXX</span></p>
           <p>Correo electrónico: <span class="placeholder">info@drmoving.example.com</span></p>
+          <p>Dirección: <span class="placeholder">Colorado, Estados Unidos</span></p>
+          <p class="placeholder">Horarios de negocio y zonas de servicio confirmadas por suministrar la empresa.</p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -329,11 +353,14 @@
     </div>
   </footer>
 
-  <a href="tel:+1-XXX-XXX-XXXX" class="call-button" aria-label="Llamar ahora">Llamar ahora</a>
+  <a href="tel:+1-XXX-XXX-XXXX" class="call-button" aria-label="Llamar ahora">
+    <svg class="call-button-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
+    <span class="visually-hidden">Llamar ahora</span>
+  </a>
 
   <script src="/public/js/config.js"></script>
   <script src="/public/js/main.js"></script>
-  <script src="/public/js/navigation.js"></script>
+  <script src="/public/js/home.js"></script>
   <script src="/public/js/calculator.js"></script>
   <script src="/public/js/quote-form.js"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

@@ -1,9 +1,15 @@
 # DR Moving Co. — Rediseño visual de las portadas `/en/` y `/es/`
 
-> **Estado: EJECUTADO + AJUSTADO en `/en/`; PLANIFICADO en `/es/`.**
+> **Estado: EJECUTADO + AJUSTADO en `/en/`; flujo de cotización
+> (solicitud + confirmación) rediseñado en ambos idiomas.**
 > §5 = ejecución y verificación · §6 = ronda de 9 ajustes · §7 = ronda de
-> ajustes del footer · **§8 = plan de extensión a `/es/` (documentado antes
-> de ejecutar, pendiente)**.
+> ajustes del footer · **§8 = plan de extensión a `/es/` (ejecutado en
+> código; su línea de estado quedó desactualizada — ver §10.5)** ·
+> §9 = rediseño de `/en/request-a-quote/` (**ejecutado**) ·
+> §10 = rediseño de `/es/solicitar-presupuesto/` (**ejecutado**) ·
+> §11 = rediseño de `/en/request-received/` y
+> `/es/solicitud-recibida/` (**ejecutado**) · §12 = página `404.html`
+> alineada con el diseño (**ejecutado**).
 >
 > Documento de trabajo del rediseño visual de las páginas de inicio en
 > inglés y español. No cubre cambios de contenido, precios, ni lógica de
@@ -532,3 +538,347 @@ Comprobado: `sitemap.xml` **no** referencia anclas (solo `/es/` y
   375 / 768 / 1024 / 1440 px.
 - `/es/solicitar-presupuesto/`, los formularios y las páginas de
   confirmación siguen **byte-idénticos**.
+
+---
+
+## 9. Extensión del rediseño a `/en/request-a-quote/` (4.ª iteración)
+
+> **Estado: EJECUTADO.** Extiende la capa visual compartida a la página de
+> solicitud de cotización, añade un hero compacto y rediseña el formulario.
+
+### 9.1 Decisiones (acordadas antes de ejecutar)
+
+1. **Reutilizar `home.css` + `home.js`** en lugar de duplicar estilos: la
+   página gana `<body class="home">` y enlaza `home.css` (header, menú,
+   footer, botones, tipografía) + `home.js` (menú móvil). Todo lo nuevo va
+   en un archivo dedicado `public/css/quote.css`, cargado **después** de
+   `home.css` para ganar en cascada. Ningún CSS compartido se modificó.
+2. **Nav en versión corta** (petición explícita): Home · Request a Quote
+   (`aria-current="page"`) · Español (pill) · CTA "Get a Free Quote"
+   (apunta a la propia página). Sin anclas a secciones del home.
+3. **Hero compacto** `.page-hero`: ancho completo, bajo (2.75rem de
+   padding ≈ 160–190 px), fondo oscuro con resplandor dorado (misma
+   gramática que el hero del home), `h1` **"Get a quote"** con `quote` en
+   dorado y el párrafo intro como lead centrado. El `h2` aprobado
+   **"Let's Plan Your Move."** (skill `dr-moving-forms`) se conserva sobre
+   la tarjeta del formulario.
+4. **`quote-form.js` intacto**: no se tocaron `name`, `id`, clases
+   (`form-step`, `hidden`, `conditional-group`, `form-error`) ni estilos
+   inline que el script alterna. Los `<legend>` se dividieron en
+   `<span class="step-kicker">` + `<span class="step-title">` (el texto
+   legible por lector de pantalla es equivalente; ningún JS lee legends).
+
+### 9.2 Archivos
+
+| Archivo | Acción |
+|---|---|
+| `en/request-a-quote/index.html` | Modificado: favicon, `home.css` + `quote.css`, `<body class="home">`, header/menú corto, hero, `h1`→`h2`, legends con spans, footer de 4 columnas con `icon.jpeg`, call-button SVG, `navigation.js` → `home.js` |
+| `public/css/quote.css` | **Creado** (~500 líneas). Hero, página, tarjeta del formulario, progreso, campos, checkboxes, grupos condicionales, errores, navegación, responsive — 100 % con scope `body.home` |
+| `public/css/home.css`, `public/js/home.js` | Solo actualizado el comentario de alcance (ahora incluyen la página de cotización). Sin cambios de reglas ni de lógica |
+| `redesign.md` | Este apartado |
+
+**No se modificaron** `main.css`, `components.css`, `responsive.css`,
+`quote-form.js`, `calculator.js`, `config.js`, ni ningún otro HTML
+(`/es/`, `/es/solicitar-presupuesto/`, `/en/request-received/` intactos).
+
+### 9.3 Bugs encontrados en el camino y corregidos (en `quote.css`)
+
+1. **Los errores por campo nunca se veían.** `components.css` define
+   `.form-error { display: block }` (línea 113) y lo redefines
+   `.form-error { display: none }` (línea 251); gana el último. Se
+   restaura `display: block` y se oculta solo cuando está vacío
+   (`:empty`), que es como lo limpia `quote-form.js`.
+2. **`<fieldset>` con el borde nativo del navegador.** Ningún CSS del
+   proyecto lo resetea; los pasos del formulario se mostraban con el
+   borde "groove" por defecto. `border: none; padding: 0` en `.form-step`.
+3. **Foco de campo poco claro.** `components.css` dejaba
+   `border-color: transparent` + outline amarillo (contraste bajo sobre
+   blanco). Ahora: borde tinta + anillo doble (dorado interior + tinta
+   exterior, contraste AA).
+4. **Estado inválido borraba la flecha del `<select>`.** La regla de
+   inválido usaba el shorthand `background:`; cambiado a
+   `background-color`.
+
+### 9.4 Detalles de diseño del formulario
+
+- Fondo de página `--color-surface` y formulario como **tarjeta blanca**
+  (radio 18px, borde, sombra), contenedor de 760px.
+- Progreso: barra de 10px con relleno en degradado dorado; indicador en
+  mayúsculas. `#form-status` vacío no ocupa espacio (`display:none`) y se
+  muestra como banner rojo cuando hay errores de validación.
+- Legend = chip dorado ("Step N of 4") + título en tipografía display.
+- Campos: padding generoso, radio 10px, hover, foco doble anillo; selects
+  con chevron propio (SVG data-URI, sin dependencias del SO).
+- Checkboxes personalizados: cuadro tinta con check dorado, fila con
+  borde y hover; grupos condicionales como panel interior con fondo
+  `--color-surface`.
+- Navegación: `Previous` a la izquierda, `Next`/`SUBMIT MY REQUEST` a la
+  derecha con separador superior; `:disabled` al 45 % de opacidad (el JS
+  deshabilita `Next` hasta validar el paso). En ≤560px pasa a rejilla de
+  2 columnas con el submit a ancho completo.
+- Transición de paso (`opacity`/`translateY`) solo con
+  `prefers-reduced-motion: no-preference`; `responsive.css` ya anula las
+  duraciones bajo `reduce`.
+- En ≤768px, `padding-bottom` extra en `.quote-page` para que el botón
+  flotante de llamada no tape el submit.
+
+### 9.5 Verificación realizada
+
+- **HTTP**: `/en/request-a-quote/`, `/en/`, `/es/`,
+  `/es/solicitar-presupuesto/`, `/en/request-received/`,
+  `quote.css`, `home.css`, `home.js` → **200** con el `Content-Type`
+  correcto (servidor local `static-web-server.exe`).
+- **Aislamiento**: `/es/`, `/es/solicitar-presupuesto/` y
+  `/en/request-received/` **no** cargan `quote.css`; `/es/solicitar-presupuesto/`
+  sigue usando `navigation.js`; `/en/` no carga `quote.css`. La página de
+  cotización ya no referencia `navigation.js`.
+- **Integridad del formulario**: 47 atributos `name=` antes y después
+  (idénticos); todos los `id` que usa `quote-form.js` presentes;
+  etiquetas balanceadas (div/fieldset/nav/form/button/label/… todos
+  cuadrados).
+- **CSS**: `quote.css` 66 llaves abiertas / 66 cerradas; `home.css`
+  182/182; **0 selectores sin scope** `body.home`; las 31 clases del
+  archivo existen en el HTML.
+- **JS**: `node --check` en `home.js` y `quote-form.js` sin errores
+  (solo comentarios cambiados en el primero).
+
+### 9.6 Pendientes
+
+- Revisión visual en navegador a 375 / 768 / 1024 / 1440 px (menú,
+  footer, tarjeta del formulario, estados de validación y prefill desde
+  la calculadora) — sin automatización de navegador en el proyecto.
+- El endpoint sigue siendo `YOUR_FORMSPREE_ID_PLACEHOLDER`; el envío real
+  no se puede probar hasta que el propietario configure Formspree.
+
+---
+
+## 10. Extensión del rediseño a `/es/solicitar-presupuesto/` (5.ª iteración)
+
+> **Estado: EJECUTADO.** Replica en la página de cotización en español el
+> mismo plan de §9 (header/menú corto, hero compacto, formulario en
+> tarjeta), reutilizando `home.css` + `quote.css` sin tocar el CSS ni el
+> JS compartido.
+
+### 10.1 Decisiones
+
+1. **Mismo mecanismo que §9**: `<body class="home">`, enlaces a
+   `home.css` + `quote.css` (este último cargado después para ganar en
+   cascada), `navigation.js` → `home.js`. **`quote.css` no necesitó
+   cambios funcionales**: no contiene texto ni reglas específicas de
+   idioma, así que ambas páginas comparten el archivo tal cual (solo se
+   actualizó su comentario de alcance).
+2. **Nav corta en español**: Inicio · Solicitar Presupuesto
+   (`aria-current="page"`) · English (pill) · CTA "Solicitar Presupuesto
+   Gratis" (apunta a la propia página). Sin anclas a secciones del home.
+3. **Hero**: `h1` "Solicita tu **presupuesto**" (`presupuesto` en dorado
+   vía `<span class="accent">`) con el párrafo intro existente como lead,
+   movido desde la sección del formulario. Se conserva el `h2` aprobado
+   **"Vamos a planificar tu mudanza."** sobre la tarjeta del formulario.
+4. **`quote-form.js` intacto**: mismos `name`/`id`, mismas clases y
+   valores; solo se dividieron los `<legend>` en
+   `<span class="step-kicker">` + `<span class="step-title">` ("Paso N de
+   4" + título del paso), igual que en §9.
+
+### 10.2 Archivos
+
+| Archivo | Acción |
+|---|---|
+| `es/solicitar-presupuesto/index.html` | Modificado: favicon, `home.css` + `quote.css`, `<body class="home">`, header/menú corto, hero, `h1`→`h2`, legends con spans, footer de 4 columnas (anclas `/es/#…`), call-button SVG, `navigation.js` → `home.js` |
+| `public/css/quote.css` | Solo el comentario de alcance (ahora indica que lo cargan ambas páginas de cotización) |
+| `public/css/home.css`, `public/js/home.js` | Solo el comentario de alcance |
+| `redesign.md` | Este apartado |
+
+**No se modificaron** `main.css`, `components.css`, `responsive.css`,
+`quote-form.js`, `calculator.js`, `config.js` ni ningún otro HTML.
+
+### 10.3 Detalles de idioma
+
+- Todo el texto visible es español; verificado **0 cadenas en inglés**
+  filtradas ("Get a Free Quote", "Request a Quote", "Step 1 of 4",
+  "SUBMIT MY REQUEST", "Previous/Next", "Open menu", "Call Now").
+- `data-label-open`/`data-label-close` del menú en español ("Abrir
+  menú"/"Cerrar menú"); `aria-label` de secciones, progreso y call-button
+  en español.
+- Footer copiado del home en español con las cuatro columnas; las anclas
+  apuntan a `/es/#servicios`, `/es/#como-funciona` y `/es/#por-que-nosotros`
+  (§8.5: los IDs de ancla en español se conservan).
+- Metadatos, hreflang y `robots: noindex` originales intactos.
+
+### 10.4 Verificación realizada
+
+- **HTTP**: `/es/solicitar-presupuesto/`, `/es/`, `/en/`,
+  `/en/request-a-quote/`, `/en/request-received/` y
+  `/es/solicitud-recibida/` → **200**. La página servida incluye
+  `quote.css`, `home.js` y `.page-hero`; ya **no** referencia
+  `navigation.js`.
+- **Aislamiento**: `/es/`, `/en/` y las dos páginas de confirmación
+  siguen **sin** `quote.css`. (La comprobación de aislamiento de §9.5
+  reflejaba el estado anterior: entonces
+  `/es/solicitar-presupuesto/` aún no cargaba `quote.css`.)
+- **Integridad del formulario**: 47 atributos `name=` antes y después —
+  idénticos y en el mismo orden; todos los `id` que usa `quote-form.js`
+  presentes; 16 tipos de etiqueta balanceados.
+- **CSS/JS**: `home.js` pasa `node --check` (solo comentarios cambiados);
+  `quote.css` sin cambios funcionales (66 llaves abiertas / 66 cerradas,
+  0 selectores sin scope `body.home` — verificado en §9.5).
+
+### 10.5 Notas y pendientes
+
+- **§8 quedó desactualizado**: su línea de estado dice "PLANIFICADO —
+  aún no ejecutado", pero el código muestra que la extensión a `/es/` ya
+  se ejecutó (`es/index.html` usa `body.home` + `home.css` + `home.js`, y
+  el renombrado neutro de §8.3 está hecho). Conviene actualizar esa línea
+  al revisar §8.
+- Revisión visual en navegador (375 / 768 / 1024 / 1440 px) y prefill
+  desde la calculadora en español — pendiente igual que en §9.6.
+- El endpoint sigue siendo `YOUR_FORMSPREE_ID_PLACEHOLDER`.
+
+---
+
+## 11. Extensión del rediseño a las páginas de confirmación (6.ª iteración)
+
+> **Estado: EJECUTADO.** Aplica el mismo patrón de §9/§10 a
+> `/en/request-received/` y `/es/solicitud-recibida/`: header/menú corto,
+> hero compacto con chip de estado, tarjeta de confirmación, footer de 4
+> columnas y call-button. (Estructura y ubicación del CSS acordadas con el
+> propietario antes de ejecutar: **hero + tarjeta** y **ampliar
+> `quote.css`**.)
+
+### 11.1 Decisiones
+
+1. **Estructura hero + tarjeta**:
+   - **Hero** `.page-hero` con chip `.page-hero-kicker` ("Request
+     received" / "Solicitud recibida" — estado factual tomado del título
+     de la ruta, no contenido nuevo), el `h1` aprobado actual como
+     titular (acento dorado en "Contacting"/"contactar") y el párrafo 1
+     como lead.
+   - **Sección** `.confirmation` como tarjeta blanca centrada sobre
+     `--color-surface`: badge dorado con check, párrafo 2 literal y el
+     enlace de retorno convertido en botón `.btn btn-primary`.
+2. **Reutilización sin duplicar**:
+   - Chip = mismo estilo que `.step-kicker`, en nueva regla
+     `.page-hero-kicker` (en dorado porque va sobre fondo oscuro;
+     `.step-kicker` usa `gold-deep` sobre blanco).
+   - Badge = clase `.benefit-icon` ya existente en `home.css` (scoped a
+     `body.home`, no al home) + el SVG de check del home. Cero CSS nuevo
+     para el badge.
+   - Estilos nuevos en `quote.css`, cuyo comentario de alcance pasó a
+     "flujo de cotización: solicitud + confirmación" (4 páginas).
+3. **Texto aprobado intacto**: `h1`, párrafo 1, párrafo 2 y texto del
+   enlace se movieron/convertieron **byte-idénticos** (verificado contra
+   `git show HEAD:`). No se inventó contenido; el único texto nuevo es
+   el chip de estado y los `aria-label` descriptivos.
+4. **Scripts**: solo `config.js`, `main.js`, `home.js` + script del año.
+   Estas páginas nunca cargaron `calculator.js`/`quote-form.js` (no hay
+   formulario) y no se añade `navigation.js`. La redirección al éxito
+   (`window.location.href` en `quote-form.js` + rutas en `config.js`) no
+   cambió: las rutas siguen idénticas.
+5. **Nav sin `aria-current`** (ningún ítem del menú es la página actual);
+   el CTA apunta a la página de cotización de su idioma
+   (`/en/request-a-quote/` / `/es/solicitar-presupuesto/`).
+
+### 11.2 Archivos
+
+| Archivo | Acción |
+|---|---|
+| `en/request-received/index.html` | Reestructurado: favicon, `home.css` + `quote.css`, `<body class="home">`, header/menú corto, hero con chip, tarjeta con badge, footer de 4 columnas, call-button SVG, `home.js` |
+| `es/solicitud-recibida/index.html` | Ídem, en español |
+| `public/css/quote.css` | `+ .page-hero-kicker`, `+ bloque "13. Confirmation pages"` (responsive renumerado a 14), `+ padding móvil con holgura para el call-button`; comentario de alcance ampliado. 72 llaves abiertas / 72 cerradas |
+| `public/css/home.css`, `public/js/home.js` | Solo comentarios de alcance |
+| `redesign.md` | Este apartado |
+
+**No se modificaron**: `main.css`, `components.css`, `responsive.css`,
+`quote-form.js`, `config.js`, `calculator.js` ni ningún otro HTML. Los
+metadatos, canonical, hreflang y `robots: noindex` de ambas páginas
+quedan intactos.
+
+### 11.3 Verificación realizada
+
+- **HTTP**: las 4 páginas del flujo + `/en/` + `/es/` → **200**. Las de
+  confirmación se sirven con `home.css`, `quote.css`, `home.js`, hero y
+  tarjeta; **sin** `navigation.js`.
+- **Copia aprobada byte-idéntica**: `h1`, párrafo 1, párrafo 2 y enlace
+  de retorno comparados contra `git show HEAD:` en ambas páginas → OK.
+- **Idioma**: 0 cadenas del otro idioma (EN sin
+  "Gracias/Solicitud/Regresar…"; ES sin
+  "Thank You/Return to homepage/Get a Free Quote…").
+- **CSS**: `quote.css` 72/72 llaves y **0 selectores sin scope**
+  `body.home`; `content:` solo `""`; `home.css` 182/182.
+- **JS**: `node --check home.js` sin errores (solo comentarios).
+- **Integridad**: etiquetas balanceadas; las 30 clases de cada página
+  existen en algún CSS (los hooks `footer-nav`/`footer-services` no
+  tienen regla propia — igual que en el resto del sitio, sus hijos
+  `.footer-grid a/h3` sí están estilados); metadatos `noindex`,
+  canonical y hreflang presentes.
+- **Redirección**: `config.js` sigue apuntando a estas rutas.
+
+### 11.4 Notas y pendientes
+
+- **§9.5 y §10.4 quedan desactualizados** en su frase de aislamiento
+  ("las páginas de confirmación siguen sin `quote.css`"): desde §11 sí
+  lo cargan. El resto de sus comprobaciones sigue vigente.
+- Revisión visual en navegador (375 / 768 / 1024 / 1440 px) — pendiente
+  como en §9.6 y §10.5.
+- El endpoint sigue siendo `YOUR_FORMSPREE_ID_PLACEHOLDER`; la
+  redirección real al éxito no se puede probar sin él.
+
+---
+
+## 12. Página 404 alineada con el diseño (7.ª iteración)
+
+> **Estado: EJECUTADO.** `404.html` (raíz, **única** para ambos idiomas —
+> regla explícita en `docs/technical/architecture.md`: "Do not add
+> language-specific 404 routes") pasa de un stub con estilos inline a la
+> capa visual completa del sitio.
+
+### 12.1 Qué cambió
+
+| Antes | Ahora |
+|---|---|
+| Sin header, sin footer, sin favicon | Header/menú corto, footer de 4 columnas, call-button, favicon |
+| `font-family: system-ui` en atributo `style` inline | `<body class="home">` + `home.css` + `quote.css` (tipografía, botones y tokens del sitio) |
+| Solo dos enlaces de texto | Hero `.page-hero` + tarjeta `.confirmation` con acciones |
+| Sin JavaScript | `config.js` + `main.js` + `home.js` + script del año |
+
+- **Hero**: `h1` "404 — Page not found" (acento dorado en "404", mismo
+  texto que antes) y lead = frase original literal "The page you are
+  looking for does not exist."
+- **Tarjeta**: "The link may be broken or the page may have been moved."
+  + botón primario "Return to the homepage →" (`/en/`) + botón de idioma
+  "Español" (`/es/`).
+- **Idioma**: `lang="en"` con contenido EN (inglés primario, coherente
+  con el redirect de raíz a `/en/`); el acceso ES es el conmutador
+  "Español" en nav, tarjeta y footer-bottom — sin texto español mezclado
+  (verificado: 0 acentos crudos fuera de las etiquetas de idioma).
+- **Paths root-relative** (`/public/…`): obligatorio, porque la página se
+  sirve para cualquier URL perdida anidada.
+- Metadatos intactos: `title`, `robots: noindex, nofollow`, canonical
+  `/404.html`.
+- `quote.css`: `.confirmation-actions` gana `display:flex` + `gap` +
+  `justify-content:center` para la fila de 2 botones; en las dos
+  páginas de confirmación (un solo botón) el resultado visual es
+  idéntico.
+- Comentarios de alcance actualizados en `home.css`, `home.js` y
+  `quote.css` (ahora incluyen `/404.html`).
+
+### 12.2 Verificación
+
+- **`GET /ruta-inexistente` → 404 con el nuevo cuerpo** (4671 bytes,
+  `confirmation-card` presente, sin el stub `system-ui`), comprobado con
+  `curl` contra la instancia configurada (`server-config.toml` →
+  `page404 = "404.html"`) y contra la instancia del puerto 80. Nota: la
+  primera lectura con `Invoke-WebRequest` devolvió "cuerpo vacío" — era
+  un artefacto de PowerShell al leer streams de error, no del servidor.
+- `/404.html` → **200**; las 6 páginas del flujo + `quote.css` → **200**.
+- CSS: llaves balanceadas (72/72 y 182/182), **0 selectores sin scope**
+  `body.home`; `node --check home.js` sin errores.
+- Página: etiquetas balanceadas; las 28 clases existen en algún CSS (los
+  hooks `footer-nav`/`footer-services` sin regla propia, igual que en
+  todo el sitio); **0** estilos inline; **0** rutas relativas.
+
+### 12.3 Pendiente
+
+- Revisión visual en navegador — pendiente como §9.6, §10.5 y §11.4.
+- `docs/deployment/checklist.md:11` ("Unknown paths show the single root
+  `404.html` with HTTP 404") queda **verificado en local**; en producción
+  sigue pendiente como el resto del checklist de despliegue.

@@ -1,11 +1,13 @@
-// DR Moving Co. — Homepage navigation behavior (EN + ES).
+// DR Moving Co. — Site navigation behavior (homepages + quote flow + 404).
 // Mobile menu: toggle, Escape, outside click, resize reset and scroll lock.
-// Loaded only by /en/index.html and /es/index.html. Vanilla JS only.
+// Loaded by /en/index.html, /es/index.html, /en/request-a-quote/index.html,
+// /es/solicitar-presupuesto/index.html, /en/request-received/index.html,
+// /es/solicitud-recibida/index.html and the root /404.html. Vanilla JS only.
 (function () {
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
-    // Only run on the redesigned homepage.
+    // Only run on pages that carry the shared design class.
     if (!document.body.classList.contains('home')) {
       return;
     }

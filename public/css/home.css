@@ -1,8 +1,11 @@
-/* DR Moving Co. — Homepage visual redesign (shared by /en/ and /es/).
-   Loaded ONLY by /en/index.html and /es/index.html. Every rule is scoped to
-   body.home so the quote form and the confirmation pages are untouched.
-   Vanilla CSS only. Loaded after main.css / components.css / responsive.css
-   so it wins any specificity ties. */
+/* DR Moving Co. — Shared visual redesign (homepages + quote flow + 404).
+   Loaded by /en/index.html, /es/index.html, /en/request-a-quote/index.html,
+   /es/solicitar-presupuesto/index.html, /en/request-received/index.html,
+   /es/solicitud-recibida/index.html and the root /404.html. Every rule is
+   scoped to body.home so pages without that class are untouched.
+   Page-specific styling of the quote, confirmation and 404 pages lives
+   in quote.css. Vanilla CSS only. Loaded after
+   main.css / components.css / responsive.css so it wins specificity ties. */
 
 /* ============================================================
    1. Design tokens
